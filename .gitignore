@@ -1,0 +1,9 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Local server / logs
+node_modules/
+.vercel/
+npm-debug.log*
+

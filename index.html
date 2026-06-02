@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carte interactive de l'immobilier de tourisme en France</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Immobilier de tourisme</p>
+      <h1>Immobilier de tourisme en France metropolitaine</h1>
+      <p class="page-subtitle">Carte interactive des zones saturees, intermediaires et d'opportunite</p>
+    </header>
+
+    <section class="overview-grid" aria-label="Synthese rapide du projet">
+      <article class="overview-card overview-card--featured">
+        <p class="overview-card__label">Synthese rapide</p>
+        <p id="summary-total" class="overview-card__value">24 zones analysees</p>
+      </article>
+      <article class="overview-card">
+        <p class="overview-card__label">Zones saturees</p>
+        <p id="summary-saturee" class="overview-card__value">7 zones saturees</p>
+      </article>
+      <article class="overview-card">
+        <p class="overview-card__label">Zones intermediaires</p>
+        <p id="summary-intermediaire" class="overview-card__value">8 zones intermediaires</p>
+      </article>
+      <article class="overview-card">
+        <p class="overview-card__label">Zones d'opportunite</p>
+        <p id="summary-opportunite" class="overview-card__value">9 zones d'opportunite</p>
+      </article>
+    </section>
+
+    <main class="dashboard">
+      <section class="map-panel">
+        <div class="map-toolbar">
+          <div class="filter-group" aria-label="Filtres des zones">
+            <button class="filter-button is-active" type="button" data-filter="all">Toutes les zones</button>
+            <button class="filter-button" type="button" data-filter="saturee">Zones saturees</button>
+            <button class="filter-button" type="button" data-filter="intermediaire">Zones intermediaires</button>
+            <button class="filter-button" type="button" data-filter="opportunite">Zones d'opportunite</button>
+          </div>
+          <div class="toolbar-side">
+            <p id="zone-counter" class="zone-counter">24 zones affichees</p>
+            <div class="action-group">
+              <button id="reset-map-button" class="secondary-button" type="button">Reinitialiser la carte</button>
+              <button id="print-map-button" class="secondary-button secondary-button--dark" type="button">Imprimer la carte</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="map" aria-label="Carte interactive de France metropolitaine"></div>
+
+        <div class="legend" aria-label="Legende des categories">
+          <h2>Legende</h2>
+          <div class="legend-item">
+            <span class="legend-dot legend-dot-red"></span>
+            <span>Zone saturee</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot legend-dot-orange"></span>
+            <span>Zone intermediaire</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot legend-dot-green"></span>
+            <span>Zone d'opportunite</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="detail-panel">
+        <div class="detail-panel__header">
+          <p class="detail-label">Fiche zone</p>
+          <h2 id="detail-title">Aucune zone selectionnee</h2>
+        </div>
+
+        <section class="zone-list-panel" aria-labelledby="zone-list-title">
+          <div class="zone-list-panel__header">
+            <h3 id="zone-list-title">Zones affichees</h3>
+            <span id="zone-list-count" class="zone-list-count">24</span>
+          </div>
+          <div id="zone-list" class="zone-list"></div>
+        </section>
+
+        <div id="detail-content" class="detail-content empty-state">
+          <p>Cliquez sur une zone pour afficher les details.</p>
+        </div>
+      </aside>
+    </main>
+
+    <section class="support-grid">
+      <article class="info-card">
+        <h2>Methodologie</h2>
+        <p>
+          Le classement des zones repose sur plusieurs criteres : volume de frequentation touristique, nombre estime de lits touristiques,
+          rendement locatif moyen, saisonnalite, pression fonciere et niveau de contrainte reglementaire. Les donnees sont des ordres de grandeur
+          utilises a des fins pedagogiques et doivent etre consolidees avec des sources officielles pour une decision d'investissement reelle.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>Sources et limites</h2>
+        <p>
+          Les chiffres presentes sont des estimations construites a partir d'ordres de grandeur touristiques et immobiliers. Ils permettent une lecture comparative
+          des territoires mais ne remplacent pas une etude locale precise. Les donnees peuvent varier selon la commune, le type de bien, la reglementation locale et la periode de l'annee.
+        </p>
+        <ul class="source-list">
+          <li>INSEE : donnees de frequentation touristique</li>
+          <li>Atout France : observation touristique</li>
+          <li>Donnees immobilieres locales : prix au m2 et tension fonciere</li>
+          <li>Donnees de marche locatif saisonnier : rendement et occupation</li>
+        </ul>
+      </article>
+    </section>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
